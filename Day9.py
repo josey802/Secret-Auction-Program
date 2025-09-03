@@ -5,7 +5,7 @@ def clear():
    os.system('cls' if os.name == 'nt' else 'clear')
 
 def run_auction(winners):
-    # Run an auction only for the given players. Returns a dict of bids.
+    # Run an auction only for the given players. Used for ties specifically.
     new_bids = {}
     for name in winners:
         while True:
@@ -61,4 +61,5 @@ while len(winners) > 1:
   winners = [name for name, bid in bid_database.items() if bid == highest_bid]
 
 print(art.winner)
+
 print(f"The highest bid is ${highest_bid}, {winners[0].title()} is the winner!")
